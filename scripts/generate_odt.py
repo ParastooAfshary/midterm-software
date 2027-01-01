@@ -23,7 +23,7 @@ styles = header + f'''<office:document-styles {ns} office:version="1.2">
 <office:styles>
 <style:default-style style:family="paragraph">
 <style:paragraph-properties style:writing-mode="rl-tb"/>
-<style:text-properties style:font-name-complex="Noto Naskh Arabic" fo:font-family="Noto Naskh Arabic" fo:font-size="13pt" style:font-size-complex="13pt" fo:language="fa" fo:country="IR"/>
+<style:text-properties style:font-name="Arial" style:font-name-complex="Arial" fo:font-family="Arial" fo:font-size="13pt" style:font-size-complex="13pt" fo:language="fa" fo:country="IR"/>
 </style:default-style>
 <style:style style:name="CoverTitle" style:family="paragraph" style:master-page-name="First">
 <style:paragraph-properties fo:text-align="center" fo:margin-top="7cm" fo:margin-bottom="1.1cm" style:writing-mode="rl-tb"/>
