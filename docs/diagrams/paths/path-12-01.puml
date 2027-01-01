@@ -1,0 +1,12 @@
+@startuml
+title US 12 path 1 Guest
+start
+:Check session;
+if (Session active?) then (yes)
+detach
+else (no)
+:Guest;
+stop
+endif
+stop
+@enduml

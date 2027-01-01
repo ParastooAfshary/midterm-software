@@ -1,0 +1,22 @@
+@startuml
+title US 1 path 3 Duplicate username
+start
+:Read username and password;
+if (Username nonempty?) then (yes)
+:Check password;
+if (Password at least 8 characters?) then (yes)
+:Look up username;
+if (Username available?) then (yes)
+detach
+else (no)
+:Duplicate username;
+stop
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

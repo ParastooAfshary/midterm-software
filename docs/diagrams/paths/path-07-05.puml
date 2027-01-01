@@ -1,0 +1,32 @@
+@startuml
+title US 7 path 5 Invalid deadline
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned list;
+if (List available to owner?) then (yes)
+:Check title;
+if (Title length 1 to 80?) then (yes)
+:Check priority;
+if (Priority valid?) then (yes)
+:Check deadline;
+if (Date absent or today and later?) then (yes)
+detach
+else (no)
+:Invalid deadline;
+stop
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

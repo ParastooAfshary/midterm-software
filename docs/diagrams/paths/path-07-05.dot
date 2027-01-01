@@ -1,0 +1,34 @@
+digraph path {
+graph [bgcolor="white" ranksep="0.35"];
+node [shape=box fontname="DejaVu Sans" fontsize=12 style="rounded"];
+edge [fontname="DejaVu Sans" fontsize=11];
+start [shape=circle label="" width=0.2];
+end [shape=doublecircle label="" width=0.2];
+a0 [label="Check session"];
+start -> a0;
+d0 [shape=diamond label="Session active?"];
+a0 -> d0;
+// outgoing Yes from d0 continues to the next action
+a1 [label="Find owned list"];
+d0 -> a1 [label="Yes"];
+d1 [shape=diamond label="List available to owner?"];
+a1 -> d1;
+// outgoing Yes from d1 continues to the next action
+a2 [label="Check title"];
+d1 -> a2 [label="Yes"];
+d2 [shape=diamond label="Title length 1 to 80?"];
+a2 -> d2;
+// outgoing Yes from d2 continues to the next action
+a3 [label="Check priority"];
+d2 -> a3 [label="Yes"];
+d3 [shape=diamond label="Priority valid?"];
+a3 -> d3;
+// outgoing Yes from d3 continues to the next action
+a4 [label="Check deadline"];
+d3 -> a4 [label="Yes"];
+d4 [shape=diamond label="Date absent or today and later?"];
+a4 -> d4;
+f [label="Invalid deadline"];
+d4 -> f [label="No"];
+f -> end;
+}

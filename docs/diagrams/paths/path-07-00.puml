@@ -1,0 +1,33 @@
+@startuml
+title US 7 path 0 Success
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned list;
+if (List available to owner?) then (yes)
+:Check title;
+if (Title length 1 to 80?) then (yes)
+:Check priority;
+if (Priority valid?) then (yes)
+:Check deadline;
+if (Date absent or today and later?) then (yes)
+:Create pending task;
+:Save task;
+:Show task ID;
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

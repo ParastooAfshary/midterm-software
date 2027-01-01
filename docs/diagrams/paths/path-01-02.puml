@@ -1,0 +1,17 @@
+@startuml
+title US 1 path 2 Short password
+start
+:Read username and password;
+if (Username nonempty?) then (yes)
+:Check password;
+if (Password at least 8 characters?) then (yes)
+detach
+else (no)
+:Short password;
+stop
+endif
+else (no)
+detach
+endif
+stop
+@enduml

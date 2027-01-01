@@ -1,0 +1,14 @@
+digraph path {
+graph [bgcolor="white" ranksep="0.35"];
+node [shape=box fontname="DejaVu Sans" fontsize=12 style="rounded"];
+edge [fontname="DejaVu Sans" fontsize=11];
+start [shape=circle label="" width=0.2];
+end [shape=doublecircle label="" width=0.2];
+a0 [label="Find username"];
+start -> a0;
+d0 [shape=diamond label="User exists?"];
+a0 -> d0;
+f [label="Unknown username"];
+d0 -> f [label="No"];
+f -> end;
+}

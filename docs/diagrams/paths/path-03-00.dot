@@ -1,0 +1,12 @@
+digraph path {
+graph [bgcolor="white" ranksep="0.35"];
+node [shape=box fontname="DejaVu Sans" fontsize=12 style="rounded"];
+edge [fontname="DejaVu Sans" fontsize=11];
+start [shape=circle label="" width=0.2];
+end [shape=doublecircle label="" width=0.2];
+r0 [label="Clear session"];
+start -> r0;
+r1 [label="Show guest menu"];
+r0 -> r1;
+r1 -> end;
+}

@@ -149,6 +149,43 @@ page("مدیریت نسخه و اجرا", lines([
     "تاریخچه محلی آماده است. برای ثبت Pull Request واقعی باید شاخه‌ها در مخزن شخصی GitHub منتشر شوند. مراحل انتشار در راهنمای Git پروژه آمده است.",
     "نشانی مخزن پروژه " + escape(info.get("repository_url") or "")
 ]))
+from alternative_paths import PATHS, EMPTY
+labels = {
+    "Success":"مسیر موفق",
+    "Empty username":"نام کاربری خالی",
+    "Short password":"رمز کوتاه",
+    "Duplicate username":"نام کاربری تکراری",
+    "Unknown username":"نام کاربری ناموجود",
+    "Incorrect password":"رمز نادرست",
+    "Guest":"کاربر وارد نشده",
+    "Invalid name length":"طول نام نامعتبر",
+    "Duplicate list name":"نام فهرست تکراری",
+    "List not found":"فهرست ناموجود یا متعلق به دیگری",
+    "List contains tasks":"فهرست دارای کار",
+    "Invalid title":"عنوان نامعتبر",
+    "Invalid priority":"اولویت نامعتبر",
+    "Invalid deadline":"مهلت نامعتبر",
+    "Task not found":"کار ناموجود یا متعلق به دیگری",
+    "Task completed":"کار انجام‌شده",
+    "Same state":"وضعیت یکسان",
+    "Cancelled":"انصراف از حذف",
+    "No lists":"فهرستی وجود ندارد",
+    "No tasks":"فهرست بدون کار",
+    "No deadline":"کار بدون مهلت",
+    "No overdue tasks":"نبود کار عقب‌افتاده"
+}
+for i,(title,checks,success) in enumerate(PATHS,1):
+    variants = ["Success"] + [failure for _,_,failure in checks] + [
+        failure for _,_,failure,_ in EMPTY.get(i,[])
+    ]
+    for j,label in enumerate(variants):
+        explanation = "این نمودار فقط مسیر مشخص‌شده را از شروع تا پایان نمایش می‌دهد."
+        if label in ("No lists","No tasks","No overdue tasks","No deadline"):
+            explanation += " این حالت نتیجه معتبر و بدون تغییر داده است."
+        elif j and label != "Success":
+            explanation += " با رد شرط عملیات متوقف می‌شود و داده تغییر نمی‌کند."
+        page("مسیر مستقل داستان " + fa(i) + " . " + title + " . " + labels[label],
+             lines([explanation]) + img(f"paths/path-{i:02}-{j:02}", "165mm"))
 css = """
 @page { size:A4; margin:14mm 15mm; }
 * { box-sizing:border-box }

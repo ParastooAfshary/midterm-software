@@ -1,0 +1,27 @@
+@startuml
+title US 7 path 4 Invalid priority
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned list;
+if (List available to owner?) then (yes)
+:Check title;
+if (Title length 1 to 80?) then (yes)
+:Check priority;
+if (Priority valid?) then (yes)
+detach
+else (no)
+:Invalid priority;
+stop
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

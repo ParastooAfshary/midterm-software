@@ -1,0 +1,13 @@
+@startuml
+title US 5 path 0 Success
+start
+:Check session;
+if (Session active?) then (yes)
+:Read owner lists;
+:Count incomplete tasks;
+:Display summaries;
+else (no)
+detach
+endif
+stop
+@enduml
