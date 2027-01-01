@@ -1,0 +1,9 @@
+@startuml
+title US 3 Logout
+start
+:User requests Logout;
+:Request logout;
+:Clear session;
+:Return to guest menu;
+stop
+@enduml

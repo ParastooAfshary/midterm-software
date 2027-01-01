@@ -1,0 +1,14 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+host [label="User computer" shape=box];
+jvm [label="Java 17+ JVM\nDailyTasks application" shape=box];
+ram [label="Process memory\nUsers and lists and tasks" shape=box];
+term [label="Terminal\nStandard input and output" shape=box];
+term -> jvm [label="CLI streams"];
+jvm -> ram [label="in-process storage"];
+host -> jvm [label="runs"];
+host -> term [label="provides"];
+
+}

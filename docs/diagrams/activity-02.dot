@@ -1,0 +1,29 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+start [label="" shape=circle];
+end [label="" shape=doublecircle];
+ok [label="Show login success" shape=box];
+ok -> end;
+start -> s0;
+s0 [label="2.1 Guest\nEnter credentials" shape=box];
+s0 -> s1;
+s1 [label="2.2 Service\nFind trimmed username" shape=box];
+d1 [label="Valid?" shape=diamond];
+s1 -> d1;
+d1 -> s2 [label="Yes"];
+f1 [label="Unknown user\nNo data change" shape=box];
+d1 -> f1 [label="No"];
+f1 -> end;
+s2 [label="2.3 Service\nVerify password hash" shape=box];
+d2 [label="Valid?" shape=diamond];
+s2 -> d2;
+d2 -> s3 [label="Yes"];
+f2 [label="Incorrect password\nNo data change" shape=box];
+d2 -> f2 [label="No"];
+f2 -> end;
+s3 [label="2.4 Service\nSet session user" shape=box];
+s3 -> ok;
+
+}

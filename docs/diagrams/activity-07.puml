@@ -1,0 +1,21 @@
+@startuml
+title US 7 Add task
+start
+:User requests Add task;
+:Require session and owned list;
+if (Valid?) then (yes)
+:Validate title priority and date;
+if (Valid?) then (yes)
+:Create incomplete task;
+:Save task;
+:Show task ID;
+else (no)
+:Invalid values. No data change;
+stop
+endif
+else (no)
+:Unavailable list. No data change;
+stop
+endif
+stop
+@enduml

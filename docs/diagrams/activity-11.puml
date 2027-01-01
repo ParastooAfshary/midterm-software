@@ -1,0 +1,20 @@
+@startuml
+title US 11 Delete task
+start
+:User requests Delete task;
+:Require session and owned task;
+if (Valid?) then (yes)
+:Ask for confirmation;
+if (Valid?) then (yes)
+:Delete task;
+:Show deletion success;
+else (no)
+:Cancelled. No data change;
+stop
+endif
+else (no)
+:Unavailable task. No data change;
+stop
+endif
+stop
+@enduml

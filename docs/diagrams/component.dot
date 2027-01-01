@@ -1,0 +1,25 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+cli [label="ConsoleApp" shape=box];
+facade [label="TaskManager" shape=box];
+auth [label="AuthService" shape=box];
+lists [label="ListService" shape=box];
+tasks [label="TaskService" shape=box];
+repo [label="Repository interfaces" shape=box];
+mem [label="Memory repositories" shape=box];
+hash [label="PasswordHasher" shape=box];
+cli -> facade [label="calls"];
+facade -> auth [label="delegates"];
+facade -> lists [label="delegates"];
+facade -> tasks [label="delegates"];
+tasks -> lists [label="ownership"];
+lists -> auth [label="session"];
+auth -> repo [label="user storage"];
+lists -> repo [label="list and task storage"];
+tasks -> repo [label="task storage"];
+mem -> repo [label="implements"];
+auth -> hash [label="hash and verify"];
+
+}

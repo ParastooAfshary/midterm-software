@@ -1,0 +1,21 @@
+@startuml
+title US 2 Login
+start
+:Guest requests Login;
+:Enter credentials;
+:Find trimmed username;
+if (Valid?) then (yes)
+:Verify password hash;
+if (Valid?) then (yes)
+:Set session user;
+:Show login success;
+else (no)
+:Incorrect password. No data change;
+stop
+endif
+else (no)
+:Unknown user. No data change;
+stop
+endif
+stop
+@enduml

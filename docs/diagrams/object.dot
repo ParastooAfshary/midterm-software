@@ -1,0 +1,11 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+u [label="user1 : User\nid = 1\nusername = parpar\npasswordHash = [redacted]" shape=box];
+l [label="study : TaskList\nid = 1\nownerId = 1\nname = Study" shape=box];
+t [label="read : Task\nid = 1\nlistId = 1\ntitle = Read\npriority = HIGH\ndue = null\ncompleted = false" shape=box];
+u -> l [label="owns"];
+l -> t [label="contains"];
+
+}

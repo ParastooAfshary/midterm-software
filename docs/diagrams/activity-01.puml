@@ -1,0 +1,22 @@
+@startuml
+title US 1 Register
+start
+:Guest requests Register;
+:Enter username and password;
+:Validate required fields and password length;
+if (Valid?) then (yes)
+:Check unique trimmed username;
+if (Valid?) then (yes)
+:Hash password with salt;
+:Save user;
+:Show registration success;
+else (no)
+:Duplicate username. No data change;
+stop
+endif
+else (no)
+:Invalid input. No data change;
+stop
+endif
+stop
+@enduml
