@@ -168,6 +168,20 @@ public class AcceptanceTest {
         check(actual.equals(baseline), "CLI output matches initial version");
         check(Files.readString(Path.of("docs/evidence/layered-cli.txt")).replace("\r\n", "\n").equals(baseline),
             "Recorded outputs match");
+        String initial = Files.readString(Path.of("docs/evidence/initial-behavior.txt"));
+        String layered = Files.readString(Path.of("docs/evidence/layered-behavior.txt"));
+        check(initial.replace("\r\n", "\n").equals(layered.replace("\r\n", "\n")), "Extended recorded outputs match");
+        var u2 = new MemoryUsers();
+        var l2 = new MemoryLists();
+        var t2 = new MemoryTasks();
+        var a2 = new AuthService(u2, new PasswordHasher());
+        var ls2 = new ListService(a2, l2, t2);
+        var m2 = new TaskManager(a2, ls2, new TaskService(ls2, t2, CLOCK));
+        ByteArrayOutputStream extended = new ByteArrayOutputStream();
+        new ConsoleApp(m2, Files.newInputStream(Path.of("scripts/behavior-input.txt")),
+            new PrintStream(extended, true, StandardCharsets.UTF_8)).run();
+        check(extended.toString(StandardCharsets.UTF_8).replace("\r\n", "\n")
+            .equals(initial.replace("\r\n", "\n")), "Extended CLI matches initial version");
     }
     public static void main(String[] args) throws Exception {
         var test = new AcceptanceTest();

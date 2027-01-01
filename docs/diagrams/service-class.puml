@@ -1,62 +1,36 @@
 @startuml
 skinparam monochrome true
-class TaskManager {
-register(name, password): void
-login(name, password): void
-createList(name): TaskList
-addTask(...): Task
-setCompleted(id, state): void
-overdue(): List
-}
 class AuthService {
-register(name, password): void
-login(name, password): void
-logout(): void
-requireUser(): long
+- users: UserRepository
+- hasher: PasswordHasher
+- session: Long [0..1]
++ register(username: String, password: String): void
++ login(username: String, password: String): void
++ logout(): void
++ loggedIn(): boolean
++ requireUser(): long
 }
 class ListService {
-create(name): TaskList
-requireOwned(id): TaskList
-summaries(): List
-delete(id): void
+- auth: AuthService
+- lists: ListRepository
+- tasks: TaskRepository
++ requireOwned(id: long): TaskList
++ create(name: String): TaskList
++ summaries(): List<Summary>
++ ownedLists(): List<TaskList>
++ delete(id: long): void
 }
 class TaskService {
-add(...): Task
-edit(...): Task
-inList(id): List
-setCompleted(id, state): void
-delete(id, confirmed): boolean
-overdue(): List
+- lists: ListService
+- tasks: TaskRepository
+- clock: Clock
++ add(listId: long, title: String, priority: Priority, due: LocalDate): Task
++ inList(id: long): List<Task>
++ edit(id: long, title: String, priority: Priority, due: LocalDate): Task
++ setCompleted(id: long, completed: boolean): void
++ delete(id: long, confirmed: boolean): boolean
++ overdue(): List<Overdue>
 }
-class UserRepository {
-<<interface>>
-nextId(): long
-findByUsername(name): Optional
-save(user): void
-}
-class ListRepository {
-<<interface>>
-nextId(): long
-findById(id): Optional
-findByOwner(id): List
-save(list): void
-delete(id): void
-}
-class TaskRepository {
-<<interface>>
-nextId(): long
-findById(id): Optional
-findByList(id): List
-save(task): void
-delete(id): void
-}
-TaskManager --> AuthService : delegates
-TaskManager --> ListService : delegates
-TaskManager --> TaskService : delegates
-AuthService --> UserRepository : uses
 ListService --> AuthService : uses
-ListService --> ListRepository : uses
-ListService --> TaskRepository : uses
 TaskService --> ListService : uses
-TaskService --> TaskRepository : uses
 @enduml

@@ -14,6 +14,7 @@ d0 -> s1 [label="Yes"];
 f0 [label="Guest\nNo data change" shape=box];
 d0 -> f0 [label="No"];
 f0 -> end;
+{rank=same; d0; f0;}
 s1 [label="12.2 Service\nRead tasks from owned lists" shape=box];
 s1 -> s2;
 s2 [label="12.3 Service\nFilter incomplete tasks before today" shape=box];

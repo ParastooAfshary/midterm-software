@@ -1,0 +1,14 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+node [shape=plain style=""];
+TaskManager [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>TaskManager</B></TD></TR><TR><TD ALIGN="LEFT">- auth: AuthService</TD></TR><TR><TD ALIGN="LEFT">- lists: ListService</TD></TR><TR><TD ALIGN="LEFT">- tasks: TaskService</TD></TR><TR><TD ALIGN="LEFT">+ register(name: String, password: String): void</TD></TR><TR><TD ALIGN="LEFT">+ login(name: String, password: String): void</TD></TR><TR><TD ALIGN="LEFT">+ logout(): void</TD></TR><TR><TD ALIGN="LEFT">+ loggedIn(): boolean</TD></TR><TR><TD ALIGN="LEFT">+ createList(name: String): TaskList</TD></TR><TR><TD ALIGN="LEFT">+ listSummaries(): List&lt;Summary&gt;</TD></TR><TR><TD ALIGN="LEFT">+ deleteList(id: long): void</TD></TR><TR><TD ALIGN="LEFT">+ addTask(id: long, title: String, priority: Priority, due: LocalDate): Task</TD></TR><TR><TD ALIGN="LEFT">+ tasksInList(id: long): List&lt;Task&gt;</TD></TR><TR><TD ALIGN="LEFT">+ editTask(id: long, title: String, priority: Priority, due: LocalDate): Task</TD></TR><TR><TD ALIGN="LEFT">+ setCompleted(id: long, completed: boolean): void</TD></TR><TR><TD ALIGN="LEFT">+ deleteTask(id: long, confirmed: boolean): boolean</TD></TR><TR><TD ALIGN="LEFT">+ overdue(): List&lt;Overdue&gt;</TD></TR></TABLE>>];
+AuthService [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>AuthService</B></TD></TR></TABLE>>];
+ListService [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>ListService</B></TD></TR></TABLE>>];
+TaskService [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>TaskService</B></TD></TR></TABLE>>];
+TaskManager -> AuthService [label="delegates" arrowhead="vee"];
+TaskManager -> ListService [label="delegates" arrowhead="vee"];
+TaskManager -> TaskService [label="delegates" arrowhead="vee"];
+
+}

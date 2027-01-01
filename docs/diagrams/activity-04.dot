@@ -14,6 +14,7 @@ d0 -> s1 [label="Yes"];
 f0 [label="Guest\nNo data change" shape=box];
 d0 -> f0 [label="No"];
 f0 -> end;
+{rank=same; d0; f0;}
 s1 [label="4.2 Service\nValidate trimmed list name" shape=box];
 d1 [label="Valid?" shape=diamond];
 s1 -> d1;
@@ -21,6 +22,7 @@ d1 -> s2 [label="Yes"];
 f1 [label="Invalid name\nNo data change" shape=box];
 d1 -> f1 [label="No"];
 f1 -> end;
+{rank=same; d1; f1;}
 s2 [label="4.3 Service\nCheck owner name uniqueness" shape=box];
 d2 [label="Valid?" shape=diamond];
 s2 -> d2;
@@ -28,6 +30,7 @@ d2 -> s3 [label="Yes"];
 f2 [label="Duplicate name\nNo data change" shape=box];
 d2 -> f2 [label="No"];
 f2 -> end;
+{rank=same; d2; f2;}
 s3 [label="4.4 Service\nSave owned list" shape=box];
 s3 -> ok;
 

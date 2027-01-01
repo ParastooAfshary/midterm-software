@@ -16,6 +16,7 @@ d1 -> s2 [label="Yes"];
 f1 [label="Unknown user\nNo data change" shape=box];
 d1 -> f1 [label="No"];
 f1 -> end;
+{rank=same; d1; f1;}
 s2 [label="2.3 Service\nVerify password hash" shape=box];
 d2 [label="Valid?" shape=diamond];
 s2 -> d2;
@@ -23,6 +24,7 @@ d2 -> s3 [label="Yes"];
 f2 [label="Incorrect password\nNo data change" shape=box];
 d2 -> f2 [label="No"];
 f2 -> end;
+{rank=same; d2; f2;}
 s3 [label="2.4 Service\nSet session user" shape=box];
 s3 -> ok;
 

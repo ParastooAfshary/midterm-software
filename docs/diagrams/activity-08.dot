@@ -14,6 +14,7 @@ d0 -> s1 [label="Yes"];
 f0 [label="Unavailable list\nNo data change" shape=box];
 d0 -> f0 [label="No"];
 f0 -> end;
+{rank=same; d0; f0;}
 s1 [label="8.2 Service\nFind tasks in list" shape=box];
 s1 -> s2;
 s2 [label="8.3 Service\nDisplay task fields or empty message" shape=box];

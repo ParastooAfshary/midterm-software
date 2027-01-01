@@ -14,6 +14,7 @@ d0 -> s1 [label="Yes"];
 f0 [label="Unavailable task\nNo data change" shape=box];
 d0 -> f0 [label="No"];
 f0 -> end;
+{rank=same; d0; f0;}
 s1 [label="10.2 Service\nCheck requested state differs" shape=box];
 d1 [label="Valid?" shape=diamond];
 s1 -> d1;
@@ -21,6 +22,7 @@ d1 -> s2 [label="Yes"];
 f1 [label="Same state\nNo data change" shape=box];
 d1 -> f1 [label="No"];
 f1 -> end;
+{rank=same; d1; f1;}
 s2 [label="10.3 Service\nSave new status" shape=box];
 s2 -> s3;
 s3 [label="10.4 Service\nNext summary reads updated count" shape=box];
