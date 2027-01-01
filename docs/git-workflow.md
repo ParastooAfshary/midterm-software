@@ -1,96 +1,23 @@
-# انتشار مرحله‌ای در GitHub
+# تاریخچه انتشار
 
-من در این پروژه تاریخچه محلی و شاخه‌های مرحله‌ای را آماده کردم.
-من برای ثبت Pull Request واقعی به حساب GitHub و یک مخزن شخصی نیاز دارم.
-من برای حفظ مسیر ادغام مرحله‌ای در یک مخزن آنلاین تازه از روش زیر استفاده می‌کنم.
-من مخزن آنلاین را بدون README و بدون فایل اولیه می‌سازم.
-من پیش از اجرای دستورها در پوشه پروژه قرار می‌گیرم.
+مخزن پروژه در [GitHub](https://github.com/ParastooAfshary/midterm-software) منتشر شده است.
 
-## آغاز در PowerShell
+شاخه‌های مرحله‌ای از develop ساخته و با Pull Request در آن ادغام شدند. نسخه نهایی با Pull Request شماره ۱۱ به main منتقل شد.
 
-من نشانی واقعی مخزن را به جای نشانی نمونه قرار می‌دهم.
+## بررسی مراحل
 
-```powershell
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-$root = git rev-list --max-parents=0 main
-git push origin "${root}:refs/heads/main"
-git push origin "${root}:refs/heads/develop"
-```
+- [طراحی دامنه](https://github.com/ParastooAfshary/midterm-software/pull/1)
+- [پیاده‌سازی اولیه](https://github.com/ParastooAfshary/midterm-software/pull/2)
+- [معماری لایه‌ای](https://github.com/ParastooAfshary/midterm-software/pull/3)
+- [آزمون‌ها](https://github.com/ParastooAfshary/midterm-software/pull/4)
+- [نمودارها](https://github.com/ParastooAfshary/midterm-software/pull/5)
+- [گزارش و راهنما](https://github.com/ParastooAfshary/midterm-software/pull/6)
+- [اصلاح نشانه‌های UML](https://github.com/ParastooAfshary/midterm-software/pull/7)
+- [اصلاح متن گزارش](https://github.com/ParastooAfshary/midterm-software/pull/8)
+- [اصلاح فونت](https://github.com/ParastooAfshary/midterm-software/pull/9)
+- [لینک مخزن در گزارش](https://github.com/ParastooAfshary/midterm-software/pull/10)
+- [انتشار نسخه نهایی](https://github.com/ParastooAfshary/midterm-software/pull/11)
 
-من در این مرحله فقط نسخه آغازین را در دو شاخه آنلاین قرار می‌دهم.
-من هنوز شاخه develop محلی را روی شاخه آنلاین نمی‌فرستم.
-من برای هر مرحله شاخه زیر را جداگانه منتشر می‌کنم.
+## تغییرات بعدی
 
-## طراحی دامنه
-
-```powershell
-git push origin feature/domain-design
-```
-
-من ابتدا درخواست ادغام feature/domain-design در develop را باز می‌کنم.
-من پس از ادغام به مرحله اول می‌روم.
-
-## مرحله اول
-
-```powershell
-git push origin feature/initial-app
-```
-
-من در GitHub درخواست ادغام feature/initial-app در develop را باز می‌کنم.
-من پس از بررسی تغییرات گزینه Create a merge commit را انتخاب می‌کنم.
-من پس از ادغام به مرحله بعد می‌روم.
-
-## مرحله دوم
-
-```powershell
-git push origin feature/layered-architecture
-```
-
-من درخواست ادغام این شاخه در develop را باز می‌کنم.
-من پس از ادغام به مرحله بعد می‌روم.
-
-## مرحله سوم
-
-```powershell
-git push origin feature/acceptance-tests
-```
-
-من درخواست ادغام این شاخه در develop را باز می‌کنم.
-من پس از ادغام به مرحله بعد می‌روم.
-
-## مرحله چهارم
-
-```powershell
-git push origin feature/uml-diagrams
-```
-
-من درخواست ادغام این شاخه در develop را باز می‌کنم.
-من پس از ادغام به مرحله بعد می‌روم.
-
-## مرحله پنجم
-
-```powershell
-git push origin feature/delivery-guide
-```
-
-من درخواست ادغام این شاخه در develop را باز می‌کنم.
-من برای اصلاح نشانه‌های UML شاخه زیر را هم منتشر می‌کنم.
-
-```powershell
-git push origin fix/uml-notation
-```
-
-من درخواست ادغام fix/uml-notation در develop را باز می‌کنم.
-من پس از ادغام درخواست نهایی develop به main را در GitHub باز می‌کنم.
-من برای جلوگیری از اختلاف تاریخچه از روش merge commit استفاده می‌کنم.
-من پس از پایان انتشار می‌توانم مخزن آنلاین را در پوشه تازه clone کنم.
-من در این پوشه تازه فایل‌های نهایی و تاریخچه آنلاین را بررسی می‌کنم.
-من در صورت ادامه کار از همین clone تازه استفاده می‌کنم.
-
-## نکته
-
-من شاخه feature/domain-design را برای مستند طراحی دامنه نگه داشتم.
-این شاخه مستند نقش‌ها و موجودیت‌ها و قواعد دامنه را دارد.
-من نمودارهای نهایی را در feature/uml-diagrams ثبت کردم.
-من در این مرحله درخواست ادغام طراحی دامنه را ثبت می‌کنم.
-من در صورت انتشار مرحله‌ای دستور git push origin --all را پیش از پایان درخواست‌ها اجرا نمی‌کنم.
+برای تغییر تازه از develop یک شاخه جدید بسازید. پس از ثبت تغییر و اجرای آزمون‌ها یک Pull Request به develop باز کنید. برای انتشار نهایی یک درخواست از develop به main باز کنید.
