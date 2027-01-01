@@ -62,6 +62,8 @@ for i, (title, actor, steps, result) in enumerate(stories, 1):
 
 def classes(name, definitions, relations):
     body = 'node [shape=plain style=""];\n'
+    if name == "domain-class":
+        body = "graph [rankdir=LR];\n" + body
     plant = ["@startuml", "skinparam monochrome true"]
     for cls, fields in definitions.items():
         rows = "".join('<TR><TD ALIGN="LEFT">' + line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") + '</TD></TR>' for line in fields)

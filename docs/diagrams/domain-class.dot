@@ -2,6 +2,7 @@ digraph G {
  graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
  node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
  edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+graph [rankdir=LR];
 node [shape=plain style=""];
 User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">id: long</TD></TR><TR><TD ALIGN="LEFT">username: String</TD></TR><TR><TD ALIGN="LEFT">passwordHash: String</TD></TR></TABLE>>];
 TaskList [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>TaskList</B></TD></TR><TR><TD ALIGN="LEFT">id: long</TD></TR><TR><TD ALIGN="LEFT">ownerId: long</TD></TR><TR><TD ALIGN="LEFT">name: String</TD></TR></TABLE>>];
