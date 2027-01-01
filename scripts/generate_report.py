@@ -137,7 +137,7 @@ page("مدیریت نسخه و اجرا", lines([
 css = """
 @page { size:A4; margin:14mm 15mm; }
 * { box-sizing:border-box }
-body { margin:0; font-family:'Noto Naskh Arabic','DejaVu Sans',serif; color:#151515; direction:rtl; font-size:14pt; line-height:1.65 }
+body { margin:0; font-family:Arial,'DejaVu Sans',sans-serif; color:#151515; direction:rtl; font-size:14pt; line-height:1.65 }
 section { min-height:258mm; position:relative; break-after:page; padding-bottom:12mm }
 section:last-child { break-after:auto }
 h1 { font-size:23pt; border-bottom:1.2pt solid #333; margin:0 0 5mm; padding-bottom:2mm }
