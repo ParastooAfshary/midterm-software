@@ -1,0 +1,16 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+node [shape=plain style=""];
+UserRepository [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>UserRepository</B></TD></TR><TR><TD ALIGN="LEFT">&lt;&lt;interface&gt;&gt;</TD></TR><TR><TD ALIGN="LEFT">+ nextId(): long</TD></TR><TR><TD ALIGN="LEFT">+ findByUsername(username: String): Optional&lt;User&gt;</TD></TR><TR><TD ALIGN="LEFT">+ save(user: User): void</TD></TR></TABLE>>];
+ListRepository [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>ListRepository</B></TD></TR><TR><TD ALIGN="LEFT">&lt;&lt;interface&gt;&gt;</TD></TR><TR><TD ALIGN="LEFT">+ nextId(): long</TD></TR><TR><TD ALIGN="LEFT">+ findById(id: long): Optional&lt;TaskList&gt;</TD></TR><TR><TD ALIGN="LEFT">+ findByOwner(ownerId: long): List&lt;TaskList&gt;</TD></TR><TR><TD ALIGN="LEFT">+ save(list: TaskList): void</TD></TR><TR><TD ALIGN="LEFT">+ delete(id: long): void</TD></TR></TABLE>>];
+TaskRepository [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>TaskRepository</B></TD></TR><TR><TD ALIGN="LEFT">&lt;&lt;interface&gt;&gt;</TD></TR><TR><TD ALIGN="LEFT">+ nextId(): long</TD></TR><TR><TD ALIGN="LEFT">+ findById(id: long): Optional&lt;Task&gt;</TD></TR><TR><TD ALIGN="LEFT">+ findByList(listId: long): List&lt;Task&gt;</TD></TR><TR><TD ALIGN="LEFT">+ save(task: Task): void</TD></TR><TR><TD ALIGN="LEFT">+ delete(id: long): void</TD></TR></TABLE>>];
+MemoryUsers [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>MemoryUsers</B></TD></TR><TR><TD ALIGN="LEFT">- data: Map</TD></TR><TR><TD ALIGN="LEFT">- sequence: long</TD></TR></TABLE>>];
+MemoryLists [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>MemoryLists</B></TD></TR><TR><TD ALIGN="LEFT">- data: Map</TD></TR><TR><TD ALIGN="LEFT">- sequence: long</TD></TR></TABLE>>];
+MemoryTasks [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>MemoryTasks</B></TD></TR><TR><TD ALIGN="LEFT">- data: Map</TD></TR><TR><TD ALIGN="LEFT">- sequence: long</TD></TR></TABLE>>];
+MemoryUsers -> UserRepository [label="implements" arrowhead="empty"];
+MemoryLists -> ListRepository [label="implements" arrowhead="empty"];
+MemoryTasks -> TaskRepository [label="implements" arrowhead="empty"];
+
+}

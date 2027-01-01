@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+class TaskManager {
+- auth: AuthService
+- lists: ListService
+- tasks: TaskService
++ register(name: String, password: String): void
++ login(name: String, password: String): void
++ logout(): void
++ loggedIn(): boolean
++ createList(name: String): TaskList
++ listSummaries(): List<Summary>
++ deleteList(id: long): void
++ addTask(id: long, title: String, priority: Priority, due: LocalDate): Task
++ tasksInList(id: long): List<Task>
++ editTask(id: long, title: String, priority: Priority, due: LocalDate): Task
++ setCompleted(id: long, completed: boolean): void
++ deleteTask(id: long, confirmed: boolean): boolean
++ overdue(): List<Overdue>
+}
+class AuthService {
+}
+class ListService {
+}
+class TaskService {
+}
+TaskManager --> AuthService : delegates
+TaskManager --> ListService : delegates
+TaskManager --> TaskService : delegates
+@enduml

@@ -14,6 +14,7 @@ d0 -> s1 [label="Yes"];
 f0 [label="Unavailable list\nNo data change" shape=box];
 d0 -> f0 [label="No"];
 f0 -> end;
+{rank=same; d0; f0;}
 s1 [label="7.2 Service\nValidate title priority and date" shape=box];
 d1 [label="Valid?" shape=diamond];
 s1 -> d1;
@@ -21,6 +22,7 @@ d1 -> s2 [label="Yes"];
 f1 [label="Invalid values\nNo data change" shape=box];
 d1 -> f1 [label="No"];
 f1 -> end;
+{rank=same; d1; f1;}
 s2 [label="7.3 Service\nCreate incomplete task" shape=box];
 s2 -> s3;
 s3 [label="7.4 Service\nSave task" shape=box];

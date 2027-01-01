@@ -41,12 +41,13 @@ for i, (title, actor, steps, result) in enumerate(stories, 1):
     plant = ["@startuml", "title US " + str(i) + " " + title, "start", ":" + actor + " requests " + title + ";"]
     for j, (action, failure) in enumerate(steps):
         target = f"s{j+1}" if j+1 < len(steps) else "ok"
-        body += node(f"s{j}", f"{i}.{j+1} {actor if j == 0 else chr(83)+chr(101)+chr(114)+chr(118)+chr(105)+chr(99)+chr(101)}\n{action}")
+        body += node(f"s{j}", f"{i}.{j+1} {actor if j == 0 else 'Service'}\n{action}")
         if failure:
             body += node(f"d{j}", "Valid?", "diamond")
             body += edge(f"s{j}", f"d{j}") + edge(f"d{j}", target, "Yes")
             body += node(f"f{j}", failure + "\nNo data change")
             body += edge(f"d{j}", f"f{j}", "No") + edge(f"f{j}", "end")
+            body += f"{{rank=same; d{j}; f{j};}}\n"
             plant += [":" + action + ";", "if (Valid?) then (yes)"]
         else:
             body += edge(f"s{j}", target)
@@ -82,19 +83,48 @@ classes("domain-class", {
 }, [("User","TaskList","1 owns 0..*","vee"),("TaskList","Task","1 contains 0..*","vee"),
     ("Task","Priority","1","vee"),("Task","LocalDate","0..1","vee")])
 
-classes("service-class", {
-"TaskManager":["register(name, password): void","login(name, password): void","createList(name): TaskList","addTask(...): Task","setCompleted(id, state): void","overdue(): List"],
-"AuthService":["register(name, password): void","login(name, password): void","logout(): void","requireUser(): long"],
-"ListService":["create(name): TaskList","requireOwned(id): TaskList","summaries(): List","delete(id): void"],
-"TaskService":["add(...): Task","edit(...): Task","inList(id): List","setCompleted(id, state): void","delete(id, confirmed): boolean","overdue(): List"],
-"UserRepository":["<<interface>>","nextId(): long","findByUsername(name): Optional","save(user): void"],
-"ListRepository":["<<interface>>","nextId(): long","findById(id): Optional","findByOwner(id): List","save(list): void","delete(id): void"],
-"TaskRepository":["<<interface>>","nextId(): long","findById(id): Optional","findByList(id): List","save(task): void","delete(id): void"]
+classes("facade-class", {
+"TaskManager":["- auth: AuthService", "- lists: ListService", "- tasks: TaskService",
+"+ register(name: String, password: String): void", "+ login(name: String, password: String): void",
+"+ logout(): void", "+ loggedIn(): boolean", "+ createList(name: String): TaskList",
+"+ listSummaries(): List<Summary>", "+ deleteList(id: long): void",
+"+ addTask(id: long, title: String, priority: Priority, due: LocalDate): Task",
+"+ tasksInList(id: long): List<Task>",
+"+ editTask(id: long, title: String, priority: Priority, due: LocalDate): Task",
+"+ setCompleted(id: long, completed: boolean): void",
+"+ deleteTask(id: long, confirmed: boolean): boolean", "+ overdue(): List<Overdue>"],
+"AuthService":[], "ListService":[], "TaskService":[]
 }, [("TaskManager","AuthService","delegates","vee"),("TaskManager","ListService","delegates","vee"),
-("TaskManager","TaskService","delegates","vee"),("AuthService","UserRepository","uses","vee"),
-("ListService","AuthService","uses","vee"),("ListService","ListRepository","uses","vee"),
-("ListService","TaskRepository","uses","vee"),("TaskService","ListService","uses","vee"),
-("TaskService","TaskRepository","uses","vee")])
+("TaskManager","TaskService","delegates","vee")])
+
+classes("service-class", {
+"AuthService":["- users: UserRepository", "- hasher: PasswordHasher", "- session: Long [0..1]",
+"+ register(username: String, password: String): void", "+ login(username: String, password: String): void",
+"+ logout(): void", "+ loggedIn(): boolean", "+ requireUser(): long"],
+"ListService":["- auth: AuthService", "- lists: ListRepository", "- tasks: TaskRepository",
+"+ requireOwned(id: long): TaskList", "+ create(name: String): TaskList",
+"+ summaries(): List<Summary>", "+ ownedLists(): List<TaskList>", "+ delete(id: long): void"],
+"TaskService":["- lists: ListService", "- tasks: TaskRepository", "- clock: Clock",
+"+ add(listId: long, title: String, priority: Priority, due: LocalDate): Task",
+"+ inList(id: long): List<Task>",
+"+ edit(id: long, title: String, priority: Priority, due: LocalDate): Task",
+"+ setCompleted(id: long, completed: boolean): void",
+"+ delete(id: long, confirmed: boolean): boolean", "+ overdue(): List<Overdue>"]
+}, [("ListService","AuthService","uses","vee"),
+("TaskService","ListService","uses","vee")])
+
+classes("repository-class", {
+"UserRepository":["<<interface>>", "+ nextId(): long", "+ findByUsername(username: String): Optional<User>", "+ save(user: User): void"],
+"ListRepository":["<<interface>>", "+ nextId(): long", "+ findById(id: long): Optional<TaskList>",
+"+ findByOwner(ownerId: long): List<TaskList>", "+ save(list: TaskList): void", "+ delete(id: long): void"],
+"TaskRepository":["<<interface>>", "+ nextId(): long", "+ findById(id: long): Optional<Task>",
+"+ findByList(listId: long): List<Task>", "+ save(task: Task): void", "+ delete(id: long): void"],
+"MemoryUsers":["- data: Map", "- sequence: long"],
+"MemoryLists":["- data: Map", "- sequence: long"],
+"MemoryTasks":["- data: Map", "- sequence: long"]
+}, [("MemoryUsers","UserRepository","implements","empty"),
+("MemoryLists","ListRepository","implements","empty"),
+("MemoryTasks","TaskRepository","implements","empty")])
 
 body = node("u","user1 : User\nid = 1\nusername = parpar\npasswordHash = [redacted]")
 body += node("l","study : TaskList\nid = 1\nownerId = 1\nname = Study")
