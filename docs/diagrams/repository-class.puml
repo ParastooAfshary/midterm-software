@@ -1,21 +1,18 @@
 @startuml
 skinparam monochrome true
-class UserRepository {
-<<interface>>
+interface UserRepository {
 + nextId(): long
 + findByUsername(username: String): Optional<User>
 + save(user: User): void
 }
-class ListRepository {
-<<interface>>
+interface ListRepository {
 + nextId(): long
 + findById(id: long): Optional<TaskList>
 + findByOwner(ownerId: long): List<TaskList>
 + save(list: TaskList): void
 + delete(id: long): void
 }
-class TaskRepository {
-<<interface>>
+interface TaskRepository {
 + nextId(): long
 + findById(id: long): Optional<Task>
 + findByList(listId: long): List<Task>
@@ -34,7 +31,7 @@ class MemoryTasks {
 - data: Map
 - sequence: long
 }
-MemoryUsers --> UserRepository : implements
-MemoryLists --> ListRepository : implements
-MemoryTasks --> TaskRepository : implements
+MemoryUsers ..|> UserRepository : implements
+MemoryLists ..|> ListRepository : implements
+MemoryTasks ..|> TaskRepository : implements
 @enduml

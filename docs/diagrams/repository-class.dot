@@ -9,8 +9,8 @@ TaskRepository [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADD
 MemoryUsers [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>MemoryUsers</B></TD></TR><TR><TD ALIGN="LEFT">- data: Map</TD></TR><TR><TD ALIGN="LEFT">- sequence: long</TD></TR></TABLE>>];
 MemoryLists [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>MemoryLists</B></TD></TR><TR><TD ALIGN="LEFT">- data: Map</TD></TR><TR><TD ALIGN="LEFT">- sequence: long</TD></TR></TABLE>>];
 MemoryTasks [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>MemoryTasks</B></TD></TR><TR><TD ALIGN="LEFT">- data: Map</TD></TR><TR><TD ALIGN="LEFT">- sequence: long</TD></TR></TABLE>>];
-MemoryUsers -> UserRepository [label="implements" arrowhead="empty"];
-MemoryLists -> ListRepository [label="implements" arrowhead="empty"];
-MemoryTasks -> TaskRepository [label="implements" arrowhead="empty"];
+MemoryUsers -> UserRepository [label="implements" arrowhead="empty" style="dashed"];
+MemoryLists -> ListRepository [label="implements" arrowhead="empty" style="dashed"];
+MemoryTasks -> TaskRepository [label="implements" arrowhead="empty" style="dashed"];
 
 }
