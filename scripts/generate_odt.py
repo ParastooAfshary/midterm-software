@@ -25,10 +25,18 @@ styles = header + f'''<office:document-styles {ns} office:version="1.2">
 <style:paragraph-properties style:writing-mode="rl-tb"/>
 <style:text-properties style:font-name-complex="Noto Naskh Arabic" fo:font-family="Noto Naskh Arabic" fo:font-size="13pt" style:font-size-complex="13pt" fo:language="fa" fo:country="IR"/>
 </style:default-style>
+<style:style style:name="CoverTitle" style:family="paragraph" style:master-page-name="First">
+<style:paragraph-properties fo:text-align="center" fo:margin-top="7cm" fo:margin-bottom="1.1cm" style:writing-mode="rl-tb"/>
+<style:text-properties fo:font-size="23pt" style:font-size-complex="23pt" fo:font-weight="bold" style:font-weight-complex="bold"/>
+</style:style>
+<style:style style:name="CoverBody" style:family="paragraph">
+<style:paragraph-properties fo:text-align="center" fo:margin-top="0.4cm" fo:margin-bottom="0.4cm" style:writing-mode="rl-tb"/>
+<style:text-properties fo:font-size="17pt" style:font-size-complex="17pt"/>
+</style:style>
 <style:style style:name="Body" style:family="paragraph">
 <style:paragraph-properties fo:text-align="start" fo:margin-top="0.10cm" fo:margin-bottom="0.20cm" fo:line-height="140%" style:writing-mode="rl-tb"/>
 </style:style>
-<style:style style:name="Heading" style:family="paragraph">
+<style:style style:name="Heading" style:family="paragraph" style:master-page-name="Standard">
 <style:paragraph-properties fo:break-before="page" fo:margin-bottom="0.5cm" fo:border-bottom="1pt solid #333333" fo:padding-bottom="0.2cm" style:writing-mode="rl-tb"/>
 <style:text-properties fo:font-size="21pt" style:font-size-complex="21pt" fo:font-weight="bold" style:font-weight-complex="bold"/>
 </style:style>
@@ -46,7 +54,7 @@ styles = header + f'''<office:document-styles {ns} office:version="1.2">
 <office:automatic-styles>
 <style:page-layout style:name="A4"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin="1.6cm" style:writing-mode="rl-tb"/></style:page-layout>
 </office:automatic-styles>
-<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="A4"><style:footer><text:p text:style-name="Foot">صفحه <text:page-number text:select-page="current">1</text:page-number></text:p></style:footer></style:master-page></office:master-styles>
+<office:master-styles><style:master-page style:name="First" style:page-layout-name="A4" style:next-style-name="Standard"/><style:master-page style:name="Standard" style:page-layout-name="A4"><style:footer><text:p text:style-name="Foot">صفحه <text:page-number text:select-page="current">1</text:page-number></text:p></style:footer></style:master-page></office:master-styles>
 </office:document-styles>'''
 def plain(s):
     return escape(unescape(re.sub(r"<[^>]+>", "", s)))
@@ -55,10 +63,10 @@ def paragraph(s, style="Body"):
 body = []
 pictures = {}
 for i,(title,content) in enumerate(pages,1):
-    body.append(paragraph(title, "Heading"))
+    body.append(paragraph(title, "CoverTitle" if i == 1 else "Heading"))
     for token in re.findall(r"<p>.*?</p>|<figure>.*?</figure>|<table>.*?</table>|<div[^>]*>|</div>",content, re.S):
         if token.startswith("<p>"):
-            body.append(paragraph(token))
+            body.append(paragraph(token, "CoverBody" if i == 1 else "Body"))
         elif token.startswith("<figure>"):
             name = re.search(r'src="diagrams/([^"]+)"', token).group(1)
             maxheight = float(re.search(r"max-height:([0-9]+)mm", token).group(1))/10
