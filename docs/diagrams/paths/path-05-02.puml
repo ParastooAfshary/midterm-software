@@ -1,0 +1,17 @@
+@startuml
+title US 5 path 2 No lists
+start
+:Check session;
+if (Session active?) then (yes)
+:Read owner lists;
+if (Any lists?) then (yes)
+detach
+else (no)
+:No lists;
+stop
+endif
+else (no)
+detach
+endif
+stop
+@enduml

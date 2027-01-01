@@ -1,0 +1,17 @@
+@startuml
+title US 2 path 0 Success
+start
+:Find username;
+if (User exists?) then (yes)
+:Verify hash;
+if (Password matches?) then (yes)
+:Set session;
+:Show login success;
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

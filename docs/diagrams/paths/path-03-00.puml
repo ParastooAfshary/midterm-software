@@ -1,0 +1,7 @@
+@startuml
+title US 3 path 0 Success
+start
+:Clear session;
+:Show guest menu;
+stop
+@enduml

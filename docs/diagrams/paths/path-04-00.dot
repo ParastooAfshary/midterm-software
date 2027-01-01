@@ -1,0 +1,27 @@
+digraph path {
+graph [bgcolor="white" ranksep="0.35"];
+node [shape=box fontname="DejaVu Sans" fontsize=12 style="rounded"];
+edge [fontname="DejaVu Sans" fontsize=11];
+start [shape=circle label="" width=0.2];
+end [shape=doublecircle label="" width=0.2];
+a0 [label="Check session"];
+start -> a0;
+d0 [shape=diamond label="Session active?"];
+a0 -> d0;
+// outgoing Yes from d0 continues to the next action
+a1 [label="Check trimmed name"];
+d0 -> a1 [label="Yes"];
+d1 [shape=diamond label="Length 1 to 40?"];
+a1 -> d1;
+// outgoing Yes from d1 continues to the next action
+a2 [label="Check owner names"];
+d1 -> a2 [label="Yes"];
+d2 [shape=diamond label="Name available?"];
+a2 -> d2;
+// outgoing Yes from d2 continues to the next action
+r0 [label="Save list"];
+d2 -> r0 [label="Yes"];
+r1 [label="Show creation success"];
+r0 -> r1;
+r1 -> end;
+}

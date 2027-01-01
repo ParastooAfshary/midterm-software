@@ -1,0 +1,22 @@
+@startuml
+title US 11 path 0 Success
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned task;
+if (Task available to owner?) then (yes)
+:Ask for confirmation;
+if (Confirmed?) then (yes)
+:Delete task;
+:Show deletion success;
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title US 9 path 4 Invalid title
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned task;
+if (Task available to owner?) then (yes)
+:Check status;
+if (Task incomplete?) then (yes)
+:Check title;
+if (Title length 1 to 80?) then (yes)
+detach
+else (no)
+:Invalid title;
+stop
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

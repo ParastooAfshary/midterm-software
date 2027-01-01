@@ -1,0 +1,12 @@
+@startuml
+title US 1 path 1 Empty username
+start
+:Read username and password;
+if (Username nonempty?) then (yes)
+detach
+else (no)
+:Empty username;
+stop
+endif
+stop
+@enduml

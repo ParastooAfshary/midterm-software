@@ -83,3 +83,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1
 git branch -a
 git log --all --graph --oneline --decorate
 ```
+
+## مسیرهای جایگزین UML
+
+نمودارهای مستقل مسیر موفق و حالت‌های جایگزین در `docs/diagrams/paths/` قرار دارند. همین نمودارها در پیوست گزارش PDF آمده‌اند.
+
+برای تولید دوباره آن‌ها از دستور زیر استفاده کنید.
+
+```bash
+python scripts/generate_paths.py
+```
+
+برای بازسازی گزارش دستور `python scripts/generate_odt.py` را اجرا کنید و فایل ODT را با LibreOffice به PDF تبدیل کنید.
