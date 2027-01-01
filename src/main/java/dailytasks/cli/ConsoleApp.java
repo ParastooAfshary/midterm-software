@@ -2,6 +2,7 @@ package dailytasks.cli;
 
 import dailytasks.model.*;
 import dailytasks.service.*;
+import dailytasks.repository.DataAccessException;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -148,6 +149,8 @@ public class ConsoleApp {
                     }
                 } catch (RuleViolation e) {
                     out.println(e.getMessage());
+                } catch (DataAccessException e) {
+                    out.println("خطا در دسترسی به داده‌ها.");
                 }
             }
         } catch (End e) {
