@@ -7,19 +7,19 @@ end [label="" shape=doublecircle];
 ok [label="Show empty message if no lists" shape=box];
 ok -> end;
 start -> s0;
-s0 [label="5.1 User\nRequire session" shape=box];
-d0 [label="Valid?" shape=diamond];
+s0 [label="5.1 Service\nRequire session" shape=box];
+d0 [label="Session active?" shape=diamond];
 s0 -> d0;
 d0 -> s1 [label="Yes"];
 f0 [label="Guest\nNo data change" shape=box];
 d0 -> f0 [label="No"];
 f0 -> end;
 {rank=same; d0; f0;}
-s1 [label="5.2 Service\nFind lists by owner" shape=box];
+s1 [label="5.2 Service / repository\nFind lists by owner" shape=box];
 s1 -> s2;
 s2 [label="5.3 Service\nCount incomplete tasks per list" shape=box];
 s2 -> s3;
-s3 [label="5.4 Service\nDisplay summaries including zero" shape=box];
+s3 [label="5.4 CLI\nDisplay summaries including zero" shape=box];
 s3 -> ok;
 
 }

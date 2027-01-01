@@ -41,7 +41,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1
 ```
 
-خروجی مورد انتظار آزمون‌ها `PASS 66 checks` است.
+خروجی مورد انتظار آزمون‌ها `PASS 66 checks` و `PASS 19 edge checks` است.
 
 در Linux و macOS از `bash run.sh` و `bash test.sh` استفاده کنید.
 
