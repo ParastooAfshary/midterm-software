@@ -7,8 +7,8 @@ end [label="" shape=doublecircle];
 ok [label="Show edit success" shape=box];
 ok -> end;
 start -> s0;
-s0 [label="9.1 User\nRequire session and owned task" shape=box];
-d0 [label="Valid?" shape=diamond];
+s0 [label="9.1 Service\nRequire session and owned task" shape=box];
+d0 [label="Session and ownership valid?" shape=diamond];
 s0 -> d0;
 d0 -> s1 [label="Yes"];
 f0 [label="Unavailable task\nNo data change" shape=box];
@@ -16,7 +16,7 @@ d0 -> f0 [label="No"];
 f0 -> end;
 {rank=same; d0; f0;}
 s1 [label="9.2 Service\nCheck task is incomplete" shape=box];
-d1 [label="Valid?" shape=diamond];
+d1 [label="Task incomplete?" shape=diamond];
 s1 -> d1;
 d1 -> s2 [label="Yes"];
 f1 [label="Completed task\nNo data change" shape=box];
@@ -24,14 +24,14 @@ d1 -> f1 [label="No"];
 f1 -> end;
 {rank=same; d1; f1;}
 s2 [label="9.3 Service\nValidate all new values" shape=box];
-d2 [label="Valid?" shape=diamond];
+d2 [label="Values valid?" shape=diamond];
 s2 -> d2;
 d2 -> s3 [label="Yes"];
 f2 [label="Invalid values\nNo data change" shape=box];
 d2 -> f2 [label="No"];
 f2 -> end;
 {rank=same; d2; f2;}
-s3 [label="9.4 Service\nSave replacement task" shape=box];
+s3 [label="9.4 Service / repository\nSave replacement task" shape=box];
 s3 -> ok;
 
 }

@@ -3,9 +3,9 @@ title US 6 Delete list
 start
 :User requests Delete list;
 :Require session and owned list;
-if (Valid?) then (yes)
+if (Session and ownership valid?) then (yes)
 :Check all tasks in list;
-if (Valid?) then (yes)
+if (List empty?) then (yes)
 :Delete empty list;
 :Show deletion success;
 else (no)

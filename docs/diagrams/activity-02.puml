@@ -4,9 +4,9 @@ start
 :Guest requests Login;
 :Enter credentials;
 :Find trimmed username;
-if (Valid?) then (yes)
+if (User exists?) then (yes)
 :Verify password hash;
-if (Valid?) then (yes)
+if (Hash matches?) then (yes)
 :Set session user;
 :Show login success;
 else (no)

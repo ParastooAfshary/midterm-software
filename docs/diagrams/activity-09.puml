@@ -3,11 +3,11 @@ title US 9 Edit task
 start
 :User requests Edit task;
 :Require session and owned task;
-if (Valid?) then (yes)
+if (Session and ownership valid?) then (yes)
 :Check task is incomplete;
-if (Valid?) then (yes)
+if (Task incomplete?) then (yes)
 :Validate all new values;
-if (Valid?) then (yes)
+if (Values valid?) then (yes)
 :Save replacement task;
 :Show edit success;
 else (no)

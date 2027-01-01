@@ -7,8 +7,8 @@ end [label="" shape=doublecircle];
 ok [label="Show deletion success" shape=box];
 ok -> end;
 start -> s0;
-s0 [label="11.1 User\nRequire session and owned task" shape=box];
-d0 [label="Valid?" shape=diamond];
+s0 [label="11.1 Service\nRequire session and owned task" shape=box];
+d0 [label="Session and ownership valid?" shape=diamond];
 s0 -> d0;
 d0 -> s1 [label="Yes"];
 f0 [label="Unavailable task\nNo data change" shape=box];
@@ -16,14 +16,14 @@ d0 -> f0 [label="No"];
 f0 -> end;
 {rank=same; d0; f0;}
 s1 [label="11.2 Service\nAsk for confirmation" shape=box];
-d1 [label="Valid?" shape=diamond];
+d1 [label="Confirmed?" shape=diamond];
 s1 -> d1;
 d1 -> s2 [label="Yes"];
 f1 [label="Cancelled\nNo data change" shape=box];
 d1 -> f1 [label="No"];
 f1 -> end;
 {rank=same; d1; f1;}
-s2 [label="11.3 Service\nDelete task" shape=box];
+s2 [label="11.3 Service / repository\nDelete task" shape=box];
 s2 -> ok;
 
 }

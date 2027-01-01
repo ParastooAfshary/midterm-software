@@ -7,8 +7,8 @@ end [label="" shape=doublecircle];
 ok [label="Show list created" shape=box];
 ok -> end;
 start -> s0;
-s0 [label="4.1 User\nRequire session" shape=box];
-d0 [label="Valid?" shape=diamond];
+s0 [label="4.1 Service\nRequire session" shape=box];
+d0 [label="Session active?" shape=diamond];
 s0 -> d0;
 d0 -> s1 [label="Yes"];
 f0 [label="Guest\nNo data change" shape=box];
@@ -16,7 +16,7 @@ d0 -> f0 [label="No"];
 f0 -> end;
 {rank=same; d0; f0;}
 s1 [label="4.2 Service\nValidate trimmed list name" shape=box];
-d1 [label="Valid?" shape=diamond];
+d1 [label="Name length 1 to 40?" shape=diamond];
 s1 -> d1;
 d1 -> s2 [label="Yes"];
 f1 [label="Invalid name\nNo data change" shape=box];
@@ -24,14 +24,14 @@ d1 -> f1 [label="No"];
 f1 -> end;
 {rank=same; d1; f1;}
 s2 [label="4.3 Service\nCheck owner name uniqueness" shape=box];
-d2 [label="Valid?" shape=diamond];
+d2 [label="Name available for owner?" shape=diamond];
 s2 -> d2;
 d2 -> s3 [label="Yes"];
 f2 [label="Duplicate name\nNo data change" shape=box];
 d2 -> f2 [label="No"];
 f2 -> end;
 {rank=same; d2; f2;}
-s3 [label="4.4 Service\nSave owned list" shape=box];
+s3 [label="4.4 Service / repository\nSave owned list" shape=box];
 s3 -> ok;
 
 }

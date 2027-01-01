@@ -31,24 +31,50 @@ stories = [
 ("Add task", "User", [("Require session and owned list", "Unavailable list"), ("Validate title priority and date", "Invalid values"), ("Create incomplete task", ""), ("Save task", "")], "Show task ID"),
 ("List tasks", "User", [("Require session and owned list", "Unavailable list"), ("Find tasks in list", ""), ("Display task fields or empty message", "")], "Finish"),
 ("Edit task", "User", [("Require session and owned task", "Unavailable task"), ("Check task is incomplete", "Completed task"), ("Validate all new values", "Invalid values"), ("Save replacement task", "")], "Show edit success"),
-("Change status", "User", [("Require session and owned task", "Unavailable task"), ("Check requested state differs", "Same state"), ("Save new status", ""), ("Next summary reads updated count", "")], "Show status success"),
+("Change status", "User", [("Require session and owned task", "Unavailable task"), ("Check requested state differs", "Same state"), ("Save new status", ""), ], "Show status success"),
 ("Delete task", "User", [("Require session and owned task", "Unavailable task"), ("Ask for confirmation", "Cancelled"), ("Delete task", "")], "Show deletion success"),
 ("Overdue tasks", "User", [("Require session", "Guest"), ("Read tasks from owned lists", ""), ("Filter incomplete tasks before today", ""), ("Sort by due date then ID", ""), ("Display tasks and list names", "")], "Show empty message if none"),
 ]
+# Each rejection has an explicit predicate for the success branch.
+predicates = {
+    "Invalid input": "Required fields and password valid?",
+    "Duplicate username": "Username available?",
+    "Unknown user": "User exists?",
+    "Incorrect password": "Hash matches?",
+    "Guest": "Session active?",
+    "Invalid name": "Name length 1 to 40?",
+    "Duplicate name": "Name available for owner?",
+    "Unavailable list": "Session and ownership valid?",
+    "List contains tasks": "List empty?",
+    "Invalid values": "Values valid?",
+    "Unavailable task": "Session and ownership valid?",
+    "Completed task": "Task incomplete?",
+    "Same state": "State differs?",
+    "Cancelled": "Confirmed?"
+}
+def activity_role(action, first, actor):
+    if first and action.startswith(("Enter", "Request")):
+        return actor
+    if action.startswith(("Save", "Delete", "Find", "Read")):
+        return "Service / repository"
+    if action.startswith(("Display", "Show")):
+        return "CLI"
+    return "Service"
+
 for i, (title, actor, steps, result) in enumerate(stories, 1):
     body = node("start", "", "circle") + node("end", "", "doublecircle")
     body += node("ok", result) + edge("ok", "end") + edge("start", "s0")
     plant = ["@startuml", "title US " + str(i) + " " + title, "start", ":" + actor + " requests " + title + ";"]
     for j, (action, failure) in enumerate(steps):
         target = f"s{j+1}" if j+1 < len(steps) else "ok"
-        body += node(f"s{j}", f"{i}.{j+1} {actor if j == 0 else 'Service'}\n{action}")
+        body += node(f"s{j}", f"{i}.{j+1} {activity_role(action, j == 0, actor)}\n{action}")
         if failure:
-            body += node(f"d{j}", "Valid?", "diamond")
+            body += node(f"d{j}", predicates[failure], "diamond")
             body += edge(f"s{j}", f"d{j}") + edge(f"d{j}", target, "Yes")
             body += node(f"f{j}", failure + "\nNo data change")
             body += edge(f"d{j}", f"f{j}", "No") + edge(f"f{j}", "end")
             body += f"{{rank=same; d{j}; f{j};}}\n"
-            plant += [":" + action + ";", "if (Valid?) then (yes)"]
+            plant += [":" + action + ";", "if (" + predicates[failure] + ") then (yes)"]
         else:
             body += edge(f"s{j}", target)
             plant += [":" + action + ";"]

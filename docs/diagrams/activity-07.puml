@@ -3,9 +3,9 @@ title US 7 Add task
 start
 :User requests Add task;
 :Require session and owned list;
-if (Valid?) then (yes)
+if (Session and ownership valid?) then (yes)
 :Validate title priority and date;
-if (Valid?) then (yes)
+if (Values valid?) then (yes)
 :Create incomplete task;
 :Save task;
 :Show task ID;

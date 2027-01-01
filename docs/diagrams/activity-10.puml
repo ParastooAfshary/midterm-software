@@ -3,11 +3,10 @@ title US 10 Change status
 start
 :User requests Change status;
 :Require session and owned task;
-if (Valid?) then (yes)
+if (Session and ownership valid?) then (yes)
 :Check requested state differs;
-if (Valid?) then (yes)
+if (State differs?) then (yes)
 :Save new status;
-:Next summary reads updated count;
 :Show status success;
 else (no)
 :Same state. No data change;
