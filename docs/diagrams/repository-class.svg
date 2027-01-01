@@ -58,7 +58,7 @@
 <!-- MemoryUsers&#45;&gt;UserRepository -->
 <g id="edge1" class="edge">
 <title>MemoryUsers&#45;&gt;UserRepository</title>
-<path fill="none" stroke="#333333" d="M158.5,-192.64C158.5,-178.33 158.5,-161.09 158.5,-144.42"/>
+<path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M158.5,-192.64C158.5,-178.33 158.5,-161.09 158.5,-144.42"/>
 <polygon fill="none" stroke="#333333" points="162,-144.14 158.5,-134.14 155,-144.14 162,-144.14"/>
 <text text-anchor="middle" x="188" y="-172" font-family="DejaVu Sans" font-size="10.00">implements</text>
 </g>
@@ -74,7 +74,7 @@
 <!-- MemoryLists&#45;&gt;ListRepository -->
 <g id="edge2" class="edge">
 <title>MemoryLists&#45;&gt;ListRepository</title>
-<path fill="none" stroke="#333333" d="M469.5,-192.64C469.5,-184.62 469.5,-175.67 469.5,-166.42"/>
+<path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M469.5,-192.64C469.5,-184.62 469.5,-175.67 469.5,-166.42"/>
 <polygon fill="none" stroke="#333333" points="473,-166.29 469.5,-156.29 466,-166.29 473,-166.29"/>
 <text text-anchor="middle" x="499" y="-172" font-family="DejaVu Sans" font-size="10.00">implements</text>
 </g>
@@ -90,7 +90,7 @@
 <!-- MemoryTasks&#45;&gt;TaskRepository -->
 <g id="edge3" class="edge">
 <title>MemoryTasks&#45;&gt;TaskRepository</title>
-<path fill="none" stroke="#333333" d="M729.5,-192.64C729.5,-184.62 729.5,-175.67 729.5,-166.42"/>
+<path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M729.5,-192.64C729.5,-184.62 729.5,-175.67 729.5,-166.42"/>
 <polygon fill="none" stroke="#333333" points="733,-166.29 729.5,-156.29 726,-166.29 733,-166.29"/>
 <text text-anchor="middle" x="759" y="-172" font-family="DejaVu Sans" font-size="10.00">implements</text>
 </g>

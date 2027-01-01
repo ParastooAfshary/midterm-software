@@ -74,6 +74,13 @@ git push origin feature/delivery-guide
 ```
 
 من درخواست ادغام این شاخه در develop را باز می‌کنم.
+من برای اصلاح نشانه‌های UML شاخه زیر را هم منتشر می‌کنم.
+
+```powershell
+git push origin fix/uml-notation
+```
+
+من درخواست ادغام fix/uml-notation در develop را باز می‌کنم.
 من پس از ادغام درخواست نهایی develop به main را در GitHub باز می‌کنم.
 من برای جلوگیری از اختلاف تاریخچه از روش merge commit استفاده می‌کنم.
 من پس از پایان انتشار می‌توانم مخزن آنلاین را در پوشه تازه clone کنم.

@@ -67,10 +67,15 @@ def classes(name, definitions, relations):
         rows = "".join('<TR><TD ALIGN="LEFT">' + line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") + '</TD></TR>' for line in fields)
         label = f'<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>{cls}</B></TD></TR>{rows}</TABLE>>'
         body += f'{cls} [label={label}];\n'
-        plant += ["class " + cls + " {"] + fields + ["}"]
+        is_interface = "<<interface>>" in fields
+        plant += [("interface " if is_interface else "class ") + cls + " {"] + [
+            f for f in fields if f != "<<interface>>"
+        ] + ["}"]
     for a,b,label,kind in relations:
-        body += f'{a} -> {b} [label={Q(label)} arrowhead={Q(kind)}];\n'
-        plant += [f'{a} --> {b} : {label}']
+        extra = ' style="dashed"' if kind == "empty" else ""
+        body += f'{a} -> {b} [label={Q(label)} arrowhead={Q(kind)}{extra}];\n'
+        arrow = "..|>" if kind == "empty" else "-->"
+        plant += [f'{a} {arrow} {b} : {label}']
     plant += ["@enduml"]
     render(name, body, "\n".join(plant) + "\n")
 
