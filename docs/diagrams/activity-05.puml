@@ -3,7 +3,7 @@ title US 5 List summaries
 start
 :User requests List summaries;
 :Require session;
-if (Valid?) then (yes)
+if (Session active?) then (yes)
 :Find lists by owner;
 :Count incomplete tasks per list;
 :Display summaries including zero;

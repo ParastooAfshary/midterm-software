@@ -4,9 +4,9 @@ start
 :Guest requests Register;
 :Enter username and password;
 :Validate required fields and password length;
-if (Valid?) then (yes)
+if (Required fields and password valid?) then (yes)
 :Check unique trimmed username;
-if (Valid?) then (yes)
+if (Username available?) then (yes)
 :Hash password with salt;
 :Save user;
 :Show registration success;

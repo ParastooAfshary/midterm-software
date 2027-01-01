@@ -3,7 +3,7 @@ title US 12 Overdue tasks
 start
 :User requests Overdue tasks;
 :Require session;
-if (Valid?) then (yes)
+if (Session active?) then (yes)
 :Read tasks from owned lists;
 :Filter incomplete tasks before today;
 :Sort by due date then ID;

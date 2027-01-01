@@ -3,11 +3,11 @@ title US 4 Create list
 start
 :User requests Create list;
 :Require session;
-if (Valid?) then (yes)
+if (Session active?) then (yes)
 :Validate trimmed list name;
-if (Valid?) then (yes)
+if (Name length 1 to 40?) then (yes)
 :Check owner name uniqueness;
-if (Valid?) then (yes)
+if (Name available for owner?) then (yes)
 :Save owned list;
 :Show list created;
 else (no)

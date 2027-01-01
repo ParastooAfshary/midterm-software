@@ -3,7 +3,7 @@ title US 8 List tasks
 start
 :User requests List tasks;
 :Require session and owned list;
-if (Valid?) then (yes)
+if (Session and ownership valid?) then (yes)
 :Find tasks in list;
 :Display task fields or empty message;
 :Finish;
