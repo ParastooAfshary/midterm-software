@@ -1,0 +1,26 @@
+@startuml
+title US 4 Create list
+start
+:User requests Create list;
+:Require session;
+if (Valid?) then (yes)
+:Validate trimmed list name;
+if (Valid?) then (yes)
+:Check owner name uniqueness;
+if (Valid?) then (yes)
+:Save owned list;
+:Show list created;
+else (no)
+:Duplicate name. No data change;
+stop
+endif
+else (no)
+:Invalid name. No data change;
+stop
+endif
+else (no)
+:Guest. No data change;
+stop
+endif
+stop
+@enduml

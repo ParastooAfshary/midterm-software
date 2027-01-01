@@ -1,0 +1,21 @@
+@startuml
+component "ConsoleApp" as cli
+component "TaskManager" as facade
+component "AuthService" as auth
+component "ListService" as lists
+component "TaskService" as tasks
+component "Repository interfaces" as repo
+component "Memory repositories" as mem
+component "PasswordHasher" as hash
+cli --> facade : calls
+facade --> auth : delegates
+facade --> lists : delegates
+facade --> tasks : delegates
+tasks --> lists : ownership
+lists --> auth : session
+auth --> repo : user storage
+lists --> repo : list and task storage
+tasks --> repo : task storage
+mem --> repo : implements
+auth --> hash : hash and verify
+@enduml

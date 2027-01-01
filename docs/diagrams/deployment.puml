@@ -1,0 +1,10 @@
+@startuml
+node "User computer" as host
+node "Java 17+ JVM DailyTasks application" as jvm
+node "Process memory Users and lists and tasks" as ram
+node "Terminal Standard input and output" as term
+term --> jvm : CLI streams
+jvm --> ram : in-process storage
+host --> jvm : runs
+host --> term : provides
+@enduml

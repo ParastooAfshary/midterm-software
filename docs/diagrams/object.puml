@@ -1,0 +1,19 @@
+@startuml
+object "user1 : User" as u
+object "study : TaskList" as l
+object "read : Task" as t
+u : id = 1
+u : username = parpar
+u : passwordHash = [redacted]
+l : id = 1
+l : ownerId = 1
+l : name = Study
+t : id = 1
+t : listId = 1
+t : title = Read
+t : priority = HIGH
+t : due = null
+t : completed = false
+u --> l : owns
+l --> t : contains
+@enduml

@@ -1,0 +1,15 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+start [label="" shape=circle];
+end [label="" shape=doublecircle];
+ok [label="Return to guest menu" shape=box];
+ok -> end;
+start -> s0;
+s0 [label="3.1 User\nRequest logout" shape=box];
+s0 -> s1;
+s1 [label="3.2 Service\nClear session" shape=box];
+s1 -> ok;
+
+}

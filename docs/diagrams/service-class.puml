@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+class AuthService {
+- users: UserRepository
+- hasher: PasswordHasher
+- session: Long [0..1]
++ register(username: String, password: String): void
++ login(username: String, password: String): void
++ logout(): void
++ loggedIn(): boolean
++ requireUser(): long
+}
+class ListService {
+- auth: AuthService
+- lists: ListRepository
+- tasks: TaskRepository
++ requireOwned(id: long): TaskList
++ create(name: String): TaskList
++ summaries(): List<Summary>
++ ownedLists(): List<TaskList>
++ delete(id: long): void
+}
+class TaskService {
+- lists: ListService
+- tasks: TaskRepository
+- clock: Clock
++ add(listId: long, title: String, priority: Priority, due: LocalDate): Task
++ inList(id: long): List<Task>
++ edit(id: long, title: String, priority: Priority, due: LocalDate): Task
++ setCompleted(id: long, completed: boolean): void
++ delete(id: long, confirmed: boolean): boolean
++ overdue(): List<Overdue>
+}
+ListService --> AuthService : uses
+TaskService --> ListService : uses
+@enduml

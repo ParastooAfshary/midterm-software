@@ -1,0 +1,16 @@
+@startuml
+title US 5 List summaries
+start
+:User requests List summaries;
+:Require session;
+if (Valid?) then (yes)
+:Find lists by owner;
+:Count incomplete tasks per list;
+:Display summaries including zero;
+:Show empty message if no lists;
+else (no)
+:Guest. No data change;
+stop
+endif
+stop
+@enduml
