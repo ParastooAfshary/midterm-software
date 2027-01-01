@@ -1,0 +1,20 @@
+@startuml
+participant User
+participant ConsoleApp
+participant TaskManager
+participant TaskService
+participant ListService
+participant TaskRepository
+User -> ConsoleApp : Enter task details
+ConsoleApp -> TaskManager : addTask
+TaskManager -> TaskService : add
+TaskService -> ListService : requireOwned
+ListService -> ListService : Check session and list ownership
+ListService -> TaskService : Owned list
+TaskService -> TaskService : Validate title and priority and date
+TaskService -> TaskRepository : nextId and save
+TaskRepository -> TaskService : Saved
+TaskService -> TaskManager : Task
+TaskManager -> ConsoleApp : Task
+ConsoleApp -> User : Show ID
+@enduml

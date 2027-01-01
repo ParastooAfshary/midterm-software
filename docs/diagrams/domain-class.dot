@@ -1,0 +1,16 @@
+digraph G {
+ graph [bgcolor="white" pad="0.15" nodesep="0.25" ranksep="0.35"];
+ node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded,filled" fillcolor="#f5f5f5" color="#333333"];
+ edge [fontname="DejaVu Sans" fontsize=10 color="#333333"];
+node [shape=plain style=""];
+User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">id: long</TD></TR><TR><TD ALIGN="LEFT">username: String</TD></TR><TR><TD ALIGN="LEFT">passwordHash: String</TD></TR></TABLE>>];
+TaskList [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>TaskList</B></TD></TR><TR><TD ALIGN="LEFT">id: long</TD></TR><TR><TD ALIGN="LEFT">ownerId: long</TD></TR><TR><TD ALIGN="LEFT">name: String</TD></TR></TABLE>>];
+Task [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>Task</B></TD></TR><TR><TD ALIGN="LEFT">id: long</TD></TR><TR><TD ALIGN="LEFT">listId: long</TD></TR><TR><TD ALIGN="LEFT">title: String</TD></TR><TR><TD ALIGN="LEFT">priority: Priority</TD></TR><TR><TD ALIGN="LEFT">due: LocalDate [0..1]</TD></TR><TR><TD ALIGN="LEFT">completed: boolean</TD></TR></TABLE>>];
+Priority [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>Priority</B></TD></TR><TR><TD ALIGN="LEFT">LOW</TD></TR><TR><TD ALIGN="LEFT">MEDIUM</TD></TR><TR><TD ALIGN="LEFT">HIGH</TD></TR></TABLE>>];
+LocalDate [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#dddddd"><B>LocalDate</B></TD></TR><TR><TD ALIGN="LEFT">ISO Gregorian date</TD></TR></TABLE>>];
+User -> TaskList [label="1 owns 0..*" arrowhead="vee"];
+TaskList -> Task [label="1 contains 0..*" arrowhead="vee"];
+Task -> Priority [label="1" arrowhead="vee"];
+Task -> LocalDate [label="0..1" arrowhead="vee"];
+
+}

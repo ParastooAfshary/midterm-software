@@ -1,0 +1,33 @@
+@startuml
+skinparam monochrome true
+class User {
+id: long
+username: String
+passwordHash: String
+}
+class TaskList {
+id: long
+ownerId: long
+name: String
+}
+class Task {
+id: long
+listId: long
+title: String
+priority: Priority
+due: LocalDate [0..1]
+completed: boolean
+}
+class Priority {
+LOW
+MEDIUM
+HIGH
+}
+class LocalDate {
+ISO Gregorian date
+}
+User --> TaskList : 1 owns 0..*
+TaskList --> Task : 1 contains 0..*
+Task --> Priority : 1
+Task --> LocalDate : 0..1
+@enduml
