@@ -1,0 +1,17 @@
+@startuml
+title US 12 path 2 No overdue tasks
+start
+:Check session;
+if (Session active?) then (yes)
+:Filter overdue tasks;
+if (Any overdue tasks?) then (yes)
+detach
+else (no)
+:No overdue tasks;
+stop
+endif
+else (no)
+detach
+endif
+stop
+@enduml

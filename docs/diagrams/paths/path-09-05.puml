@@ -1,0 +1,32 @@
+@startuml
+title US 9 path 5 Invalid priority
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned task;
+if (Task available to owner?) then (yes)
+:Check status;
+if (Task incomplete?) then (yes)
+:Check title;
+if (Title length 1 to 80?) then (yes)
+:Check priority;
+if (Priority valid?) then (yes)
+detach
+else (no)
+:Invalid priority;
+stop
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

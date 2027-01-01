@@ -1,0 +1,37 @@
+@startuml
+title US 9 path 6 Invalid deadline
+start
+:Check session;
+if (Session active?) then (yes)
+:Find owned task;
+if (Task available to owner?) then (yes)
+:Check status;
+if (Task incomplete?) then (yes)
+:Check title;
+if (Title length 1 to 80?) then (yes)
+:Check priority;
+if (Priority valid?) then (yes)
+:Check deadline;
+if (Date absent or today and later?) then (yes)
+detach
+else (no)
+:Invalid deadline;
+stop
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

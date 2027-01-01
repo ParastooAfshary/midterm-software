@@ -1,0 +1,29 @@
+digraph path {
+graph [bgcolor="white" ranksep="0.35"];
+node [shape=box fontname="DejaVu Sans" fontsize=12 style="rounded"];
+edge [fontname="DejaVu Sans" fontsize=11];
+start [shape=circle label="" width=0.2];
+end [shape=doublecircle label="" width=0.2];
+a0 [label="Read username and password"];
+start -> a0;
+d0 [shape=diamond label="Username nonempty?"];
+a0 -> d0;
+// outgoing Yes from d0 continues to the next action
+a1 [label="Check password"];
+d0 -> a1 [label="Yes"];
+d1 [shape=diamond label="Password at least 8 characters?"];
+a1 -> d1;
+// outgoing Yes from d1 continues to the next action
+a2 [label="Look up username"];
+d1 -> a2 [label="Yes"];
+d2 [shape=diamond label="Username available?"];
+a2 -> d2;
+// outgoing Yes from d2 continues to the next action
+r0 [label="Hash password"];
+d2 -> r0 [label="Yes"];
+r1 [label="Save user"];
+r0 -> r1;
+r2 [label="Show registration success"];
+r1 -> r2;
+r2 -> end;
+}

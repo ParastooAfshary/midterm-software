@@ -1,0 +1,23 @@
+@startuml
+title US 1 path 0 Success
+start
+:Read username and password;
+if (Username nonempty?) then (yes)
+:Check password;
+if (Password at least 8 characters?) then (yes)
+:Look up username;
+if (Username available?) then (yes)
+:Hash password;
+:Save user;
+:Show registration success;
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+else (no)
+detach
+endif
+stop
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+title US 4 path 2 Invalid name length
+start
+:Check session;
+if (Session active?) then (yes)
+:Check trimmed name;
+if (Length 1 to 40?) then (yes)
+detach
+else (no)
+:Invalid name length;
+stop
+endif
+else (no)
+detach
+endif
+stop
+@enduml

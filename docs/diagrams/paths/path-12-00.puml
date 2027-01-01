@@ -1,0 +1,14 @@
+@startuml
+title US 12 path 0 Success
+start
+:Check session;
+if (Session active?) then (yes)
+:Read owned lists;
+:Filter incomplete tasks before today;
+:Sort by date then ID;
+:Display tasks and list names;
+else (no)
+detach
+endif
+stop
+@enduml
